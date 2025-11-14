@@ -21,7 +21,7 @@ class Authorupdate(BaseModel):
     year_started: Optional[AuthorYearStarted] = None
 
 class AuthorRead(BaseModel):
-    model_config=configDict(from_attributes=True)
+    model_config=ConfigDict(from_attributes=True)
     id: int    
     name: AuthorNameStr
     email: EmailStr
@@ -29,14 +29,14 @@ class AuthorRead(BaseModel):
     year_started: AuthorYearStarted
 
 class AuthorReadWithBooks(AuthorRead):
-    books: List[ProjectRead]=[]
+    books: list["BookRead"]=[]
 
 
 
 
 
 class BookRead(BaseModel):
-    model_config = configDict
+    model_config = ConfigDict
     book_id = int
     title: BookTitle
     pages: BookPages

@@ -11,7 +11,7 @@ class AuthorDB(Base):
     name: Mapped[str] = mapped_column(String(100),nullable=False)
     email: Mapped[str] = mapped_column(unique=True,nullable=False)
     year_started: Mapped[int] = mapped_column(Integer,nullable=False)
-    books:Mapped[List["BooksDB"]] = relationship(back_populates="owner",cascade="all,delete-orphan")
+    books:Mapped[list["BooksDB"]] = relationship(back_populates="owner",cascade="all,delete-orphan")
 
 class BooksDB(Base):
     __tablename__ = "Books"
