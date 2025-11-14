@@ -38,3 +38,13 @@ def get_db():
 def health():
     return {"status": "ok"}
 
+def commit_or_rollback(db:session,error_msg:str):
+    try:
+        db.commit()
+    except: IntegrityError:
+        db.rollback()
+        raise HTTPException(status_code=409, detail = error_msg)
+
+
+
+
