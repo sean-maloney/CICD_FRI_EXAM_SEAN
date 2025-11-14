@@ -14,7 +14,7 @@ class AuthorCreate(BaseModel):
     author_id: AuthorIdStr
     year_started: AuthorYearStarted
 
-class Authorupdate(BaseModel):
+class AuthorUpdate(BaseModel):
     name: Optional[AuthorNameStr] = None
     email: Optional[EmailStr] = None
     author_id: Optional[AuthorIdStr] = None
